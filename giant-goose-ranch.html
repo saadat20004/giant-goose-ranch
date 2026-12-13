@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giant Goose Ranch | Lakefront Cabins & RV Campground in Canton, Illinois</title>
+<meta name="description" content="Giant Goose Ranch in Canton, Illinois: 840 acres of land and over 300 acres of deep, no-wake fishing lakes. Lakefront cabins, RV sites, seasonal sites, a 500 ft beach and family fun.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --teal:#1f4646;
+  --teal-deep:#143232;
+  --pine:#457359;
+  --pine-soft:#e4ece4;
+  --orange:#e17205;
+  --orange-hot:#f58a1f;
+  --sun:#f6b24a;
+  --cream:#fef6ee;
+  --sand:#f3e6d3;
+  --wood:#6b4426;
+  --ink:#1d2626;
+  --muted:#56635f;
+  --line:#e6dccd;
+  --radius:18px;
+  --shadow:0 18px 40px -18px rgba(20,50,50,.35);
+  --ease:cubic-bezier(.22,.8,.26,1);
+  --img:'https://www.giantgooseranch.com/images/';
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Figtree',system-ui,sans-serif;font-size:17.5px;line-height:1.7;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,h4{font-family:'Zilla Slab',Georgia,serif;line-height:1.12;color:var(--teal)}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:700}
+h3{font-size:1.45rem;font-weight:700}
+p{color:var(--muted)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{padding:clamp(72px,9vw,120px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:2px;background:currentColor;border-radius:2px}
+.lead{font-size:1.1rem;max-width:640px;margin-top:16px}
+.sec-head{margin-bottom:48px}
+.sec-head.center{text-align:center}
+.sec-head.center .lead{margin-inline:auto}
+.sec-head.center .eyebrow::after{content:"";width:26px;height:2px;background:currentColor;border-radius:2px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .3s var(--ease),background .3s,box-shadow .3s,color .3s,border-color .3s;font-family:inherit}
+.btn-orange{background:var(--orange);color:#fff;box-shadow:0 10px 24px -10px rgba(225,114,5,.7)}
+.btn-orange:hover{background:var(--orange-hot);transform:translateY(-3px);box-shadow:0 16px 30px -12px rgba(225,114,5,.8)}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--teal);transform:translateY(-3px)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--pine);transform:translateY(-3px)}
+.btn i{transition:transform .3s var(--ease)}
+.btn:hover i.fa-arrow-right{transform:translateX(4px)}
+
+/* top bar */
+.topbar{background:var(--teal-deep);color:#d9e6e1;font-size:.9rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0;flex-wrap:wrap}
+.topbar a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:color .25s}
+.topbar a:hover{color:var(--sun)}
+.topbar .tb-left,.topbar .tb-right{display:flex;gap:22px;flex-wrap:wrap}
+.topbar i{color:var(--sun)}
+.tb-mail-s{display:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(254,246,238,.94);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:box-shadow .3s,border-color .3s}
+.nav.scrolled{box-shadow:0 10px 30px -20px rgba(0,0,0,.4);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+.logo img{height:52px;width:auto}
+.menu{display:flex;gap:4px;list-style:none;align-items:center}
+.menu a{text-decoration:none;font-weight:600;font-size:.98rem;padding:10px 14px;border-radius:999px;color:var(--teal);transition:background .25s,color .25s}
+.menu a:hover,.menu a.active{background:var(--pine-soft);color:var(--pine)}
+.nav-cta{padding:12px 22px}
+.menu .m-cta{display:none}
+.burger{display:none;background:none;border:0;font-size:1.5rem;color:var(--teal);cursor:pointer;width:46px;height:46px;border-radius:12px}
+.burger:hover{background:var(--pine-soft)}
+
+/* hero */
+.hero{position:relative;min-height:calc(100vh - 118px);min-height:calc(100svh - 118px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:0;color:#fff;background:var(--teal-deep)}
+.hero-far{position:absolute;inset:0;background:url('https://www.giantgooseranch.com/images/Client/acd062f3-3cca-4b63-bb00-3d8e84b2b4b3.jpg') center 60%/cover no-repeat;animation:settle 2.4s var(--ease) both}
+@keyframes settle{from{transform:scale(1.08);opacity:.4}to{transform:scale(1);opacity:1}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,40,40,.55) 0%,rgba(14,40,40,.15) 38%,rgba(14,40,40,.45) 70%,rgba(20,30,25,.85) 100%)}
+.hero-sunglow{position:absolute;top:18%;left:8%;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(246,178,74,.35),transparent 65%);filter:blur(10px);pointer-events:none}
+/* mid layer: geese */
+.geese{position:absolute;top:16%;left:0;width:100%;height:160px;pointer-events:none}
+.goose-flock{position:absolute;left:-200px;animation:fly 38s linear infinite}
+.goose-flock.f2{top:60px;animation-duration:52s;animation-delay:-20s;opacity:.6;transform:scale(.7)}
+@keyframes fly{to{left:110%}}
+.goose-flock svg{width:170px;height:auto;fill:rgba(20,30,30,.75)}
+.goose-flock path{animation:flap 1.1s ease-in-out infinite alternate;transform-origin:center}
+@keyframes flap{to{transform:scaleY(.6)}}
+.hero-content{position:relative;z-index:3;padding:60px 0 96px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);padding:8px 16px;border-radius:999px;font-weight:600;font-size:.92rem;margin-bottom:20px}
+.hero-badge i{color:var(--sun)}
+.hero h1{color:#fff;font-size:clamp(2.6rem,6.4vw,5.2rem);max-width:900px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero h1 span{color:var(--sun)}
+.hero p.sub{color:rgba(255,255,255,.92);font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:600px;margin:18px 0 28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.reveal-hero>*{opacity:0;transform:translateY(24px);animation:up .9s var(--ease) forwards}
+.reveal-hero>*:nth-child(2){animation-delay:.15s}.reveal-hero>*:nth-child(3){animation-delay:.3s}.reveal-hero>*:nth-child(4){animation-delay:.45s}
+@keyframes up{to{opacity:1;transform:none}}
+/* close layer: dock */
+.dock{position:relative;z-index:4}
+.dock-boards{position:relative;background:url('https://www.giantgooseranch.com/images/c33c649e-6949-40ca-8899-a4a1b87296dc.jpg') center/cover;padding:0 0 26px;box-shadow:0 -14px 30px -10px rgba(0,0,0,.6)}
+.dock-boards::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(30,15,5,.45))}
+.dock-edge{position:absolute;top:0;left:0;right:0;height:10px;background:linear-gradient(#a8774a,#6b4426);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.dock-posts{position:absolute;top:-34px;left:0;right:0;height:36px;display:flex;justify-content:space-around;pointer-events:none}
+.dock-posts i{display:block;width:20px;height:44px;background:linear-gradient(90deg,#5a381e,#8a5c36,#5a381e);border-radius:6px 6px 0 0;box-shadow:inset 0 3px 0 rgba(255,255,255,.15)}
+.quick{position:relative;transform:translateY(-38px);background:#fff;border-radius:22px;box-shadow:0 28px 50px -20px rgba(0,0,0,.55);display:grid;grid-template-columns:1.3fr 1fr 1fr .9fr auto;gap:0;padding:10px;margin-bottom:-38px}
+.q-field{padding:10px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.q-field:nth-last-child(2){border-right:0}
+.q-field label{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;gap:7px;align-items:center}
+.q-field label i{color:var(--orange)}
+.q-field select,.q-field input{border:0;background:transparent;font:600 1rem 'Figtree',sans-serif;color:var(--ink);padding:4px 0;width:100%;outline:none;cursor:pointer}
+.quick .btn{border-radius:16px;padding:0 28px;min-height:62px}
+
+/* stats */
+.stats{padding:70px 0 40px}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;display:flex;gap:16px;align-items:center;transition:transform .35s var(--ease),box-shadow .35s}
+.stat:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.stat .ic{flex:0 0 54px;height:54px;border-radius:14px;background:var(--pine-soft);color:var(--pine);display:grid;place-items:center;font-size:1.35rem;transition:background .3s,color .3s}
+.stat:hover .ic{background:var(--orange);color:#fff}
+.stat b{display:block;font-family:'Zilla Slab',serif;font-size:2rem;line-height:1;color:var(--teal)}
+.stat span{font-size:.95rem;color:var(--muted)}
+
+/* stay */
+.stay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.stay-card{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
+.stay-card:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.stay-card .ph{aspect-ratio:4/3;overflow:hidden;position:relative}
+.stay-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.stay-card:hover .ph img{transform:scale(1.07)}
+.stay-card .tag{position:absolute;top:14px;left:14px;background:var(--cream);color:var(--teal);font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px;display:flex;gap:7px;align-items:center}
+.stay-card .tag i{color:var(--orange)}
+.stay-card .body{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
+.stay-card h3{margin-bottom:8px}
+.stay-card p{font-size:.98rem}
+.stay-card ul{list-style:none;margin:14px 0 18px;display:grid;gap:7px}
+.stay-card li{display:flex;gap:10px;align-items:baseline;font-size:.95rem;color:var(--ink)}
+.stay-card li i{color:var(--pine);font-size:.85rem}
+.stay-card .link{margin-top:auto;font-weight:700;color:var(--orange);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.stay-card .link i{transition:transform .3s var(--ease)}
+.stay-card .link:hover i{transform:translateX(5px)}
+.rentals{margin-top:26px;background:var(--teal);color:#fff;border-radius:var(--radius);padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.rentals .r-items{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.rentals .r-items span{display:flex;gap:10px;align-items:center;font-weight:600}
+.rentals .r-items i{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:var(--sun)}
+.rentals a{color:var(--sun);font-weight:700;text-decoration:none;white-space:nowrap}
+.rentals a:hover{text-decoration:underline}
+
+/* lakes */
+.lakes{background:var(--teal-deep);color:#fff;position:relative;overflow:hidden}
+.lakes h2,.lakes h3{color:#fff}
+.lakes p{color:#c9dad4}
+.lakes-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.lake-visual{position:relative;padding-bottom:60px}
+.lake-visual .big{border-radius:24px;overflow:hidden;aspect-ratio:4/3.3;box-shadow:0 30px 60px -25px rgba(0,0,0,.7)}
+.lake-visual .big img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.lake-visual:hover .big img{transform:scale(1.04)}
+.lake-visual .small{position:absolute;right:-24px;bottom:0;width:46%;border-radius:18px;overflow:hidden;border:6px solid var(--teal-deep);box-shadow:0 20px 40px -15px rgba(0,0,0,.7)}
+.lake-visual .small img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.lake-visual .depth{position:absolute;left:-14px;top:30px;background:var(--orange);color:#fff;border-radius:16px;padding:14px 18px;font-weight:700;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);line-height:1.2}
+.lake-visual .depth b{font-family:'Zilla Slab',serif;font-size:1.8rem;display:block}
+.lake-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0}
+.lf{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;transition:background .3s,transform .35s var(--ease)}
+.lf:hover{background:rgba(255,255,255,.11);transform:translateY(-4px)}
+.lf i{color:var(--sun);font-size:1.25rem;margin-bottom:10px}
+.lf h4{color:#fff;font-size:1.1rem;margin-bottom:4px}
+.lf p{font-size:.93rem;line-height:1.55}
+
+/* catch wall */
+.catch{background:var(--sand)}
+.catch-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.catch-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;grid-auto-flow:dense;gap:14px}
+.catch-grid figure{position:relative;border-radius:16px;overflow:hidden;cursor:zoom-in;background:#ccc}
+.catch-grid figure.tall{grid-row:span 2}
+.catch-grid figure.wide{grid-column:span 2}
+.catch-grid img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .5s}
+.catch-grid figure:hover img{transform:scale(1.06)}
+.catch-grid figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.95);color:var(--teal);font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(8px);transition:.35s var(--ease)}
+.catch-grid figure:hover figcaption,.catch-grid figure:focus-visible figcaption{opacity:1;transform:none}
+.catch-grid figure.vintage img{filter:sepia(.25)}
+
+/* family */
+.fun-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+.amen{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.am{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line);transition:border-color .3s,transform .35s var(--ease),box-shadow .35s}
+.am:hover{border-color:var(--orange);transform:translateY(-4px);box-shadow:var(--shadow)}
+.am i{flex:0 0 44px;height:44px;border-radius:12px;background:#fdebd8;color:var(--orange);display:grid;place-items:center;font-size:1.1rem}
+.am b{display:block;color:var(--teal);font-size:1rem;line-height:1.3}
+.am small{color:var(--muted);font-size:.88rem;line-height:1.4;display:block;margin-top:2px}
+.fun-mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:240px 200px 220px;gap:14px}
+.fun-mosaic figure{border-radius:18px;overflow:hidden;position:relative}
+.fun-mosaic figure:nth-child(1){grid-row:span 2}
+.fun-mosaic figure:nth-child(4){grid-column:span 2}
+.fun-mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.fun-mosaic figure:hover img{transform:scale(1.06)}
+.fun-mosaic figcaption{position:absolute;inset:auto 0 0 0;padding:30px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-weight:600;font-size:.95rem}
+.hub{margin-top:22px;background:var(--teal);border-radius:var(--radius);padding:22px 24px;color:#fff;display:flex;gap:18px;align-items:center}
+.hub i{font-size:1.7rem;color:var(--sun)}
+.hub h4{color:#fff;font-size:1.2rem}
+.hub p{color:#cfe0da;font-size:.95rem}
+
+/* story */
+.story{background:#fff}
+.story-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+.polaroids{position:relative;height:520px}
+.pol{position:absolute;background:#fff;padding:12px 12px 44px;box-shadow:0 24px 40px -18px rgba(0,0,0,.45);border-radius:6px;transition:transform .5s var(--ease),z-index 0s}
+.pol img{width:100%;aspect-ratio:3/2;object-fit:cover;filter:sepia(.15)}
+.pol span{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:'Zilla Slab',serif;font-weight:600;color:var(--teal)}
+.pol.p1{width:66%;top:0;left:0;transform:rotate(-5deg)}
+.pol.p2{width:62%;top:150px;right:0;transform:rotate(4deg)}
+.pol.p3{width:56%;bottom:0;left:10%;transform:rotate(-2deg)}
+.pol:hover{transform:rotate(0) scale(1.04);z-index:5}
+.timeline{list-style:none;margin-top:30px;position:relative}
+.timeline::before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px)}
+.timeline li{position:relative;padding:0 0 24px 64px}
+.timeline li:last-child{padding-bottom:0}
+.timeline .dot{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--cream);border:2px solid var(--line);display:grid;place-items:center;color:var(--pine);transition:background .3s,color .3s,border-color .3s}
+.timeline li:hover .dot{background:var(--orange);color:#fff;border-color:var(--orange)}
+.timeline b{font-family:'Zilla Slab',serif;font-size:1.25rem;color:var(--orange)}
+.timeline p{margin-top:2px}
+
+/* nearby */
+.nearby{background:var(--pine-soft)}
+.near-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.near{background:#fff;border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:flex-start;border:1px solid transparent;transition:border-color .3s,transform .35s var(--ease),box-shadow .35s}
+.near:hover{border-color:var(--pine);transform:translateY(-4px);box-shadow:var(--shadow)}
+.near i{flex:0 0 46px;height:46px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center}
+.near h4{font-size:1.1rem;margin-bottom:3px}
+.near p{font-size:.92rem;line-height:1.5}
+
+/* booking */
+.book{background:var(--teal);position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;inset:0;background:url('https://www.giantgooseranch.com/images/Client/a699487b-f854-4c45-b9dd-ee3baa2a3b42.jpg') center/cover;opacity:.16}
+.book-grid{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.book h2{color:#fff}
+.book .lead{color:#d2e2dc}
+.book-info{display:grid;gap:14px;margin-top:30px}
+.bi{display:flex;gap:14px;align-items:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 18px;transition:background .3s,transform .35s var(--ease)}
+a.bi:hover{background:rgba(255,255,255,.15);transform:translateX(6px)}
+.bi i{width:42px;height:42px;border-radius:12px;background:var(--orange);display:grid;place-items:center;flex:0 0 42px}
+.bi small{display:block;color:#bcd2ca;font-size:.82rem}
+.bi b{font-weight:600}
+.form-card{background:var(--cream);border-radius:24px;padding:34px;box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
+.form-card h3{margin-bottom:6px}
+.form-card>p{font-size:.95rem;margin-bottom:22px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.types input{position:absolute;opacity:0;pointer-events:none}
+.types label{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:.88rem;text-align:center;cursor:pointer;transition:border-color .25s,background .25s,transform .25s var(--ease),color .25s;color:var(--teal)}
+.types label i{font-size:1.2rem;color:var(--pine);transition:color .25s}
+.types label:hover{transform:translateY(-3px);border-color:var(--pine)}
+.types input:checked+label{border-color:var(--orange);background:#fff4e8;color:var(--orange)}
+.types input:checked+label i{color:var(--orange)}
+.types input:focus-visible+label{outline:3px solid var(--orange);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.row.three{grid-template-columns:repeat(3,1fr)}
+.fld label{display:block;font-weight:700;font-size:.85rem;color:var(--teal);margin-bottom:6px}
+.fld input,.fld textarea,.fld select{width:100%;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:500 1rem 'Figtree',sans-serif;color:var(--ink);transition:border-color .25s,box-shadow .25s}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--pine);box-shadow:0 0 0 4px rgba(69,115,89,.15);outline:none}
+.fld textarea{resize:vertical;min-height:84px}
+.stepper{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.stepper button{width:40px;height:46px;border:0;background:transparent;color:var(--teal);cursor:pointer;font-size:.9rem;transition:background .2s}
+.stepper button:hover{background:var(--pine-soft)}
+.stepper input{border:0!important;text-align:center;padding:0!important;font-weight:700!important;box-shadow:none!important;min-width:0}
+.err{color:#b23a1e;font-size:.85rem;font-weight:600;margin-top:6px;display:none}
+.err.show{display:block}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.form-actions .btn{flex:1;min-width:200px}
+.form-note{font-size:.85rem;margin-top:14px;display:flex;gap:8px;align-items:flex-start}
+.form-note i{color:var(--pine);margin-top:4px}
+.toast{margin-top:16px;padding:14px 16px;border-radius:12px;background:#e5f1e8;color:#24563a;font-weight:600;display:none;gap:10px;align-items:center}
+.toast.show{display:flex;animation:up .5s var(--ease) both}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.faq-list{display:grid;gap:12px}
+.qa{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.qa.open{border-color:var(--pine);box-shadow:var(--shadow)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;padding:20px 22px;font:700 1.05rem 'Figtree',sans-serif;color:var(--teal);text-align:left;cursor:pointer}
+.qa button .pm{flex:0 0 34px;height:34px;border-radius:50%;background:var(--pine-soft);display:grid;place-items:center;color:var(--pine);transition:transform .35s var(--ease),background .3s,color .3s}
+.qa.open button .pm{transform:rotate(45deg);background:var(--orange);color:#fff}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--ease)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{padding:0 22px 20px}
+.faq-side{position:sticky;top:110px}
+.faq-side .note{margin-top:26px;background:var(--sand);border-radius:16px;padding:22px}
+.faq-side .note h4{font-size:1.15rem;margin-bottom:6px}
+
+/* contact */
+.contact{padding-top:0}
+.contact-card{display:grid;grid-template-columns:1fr 1.2fr;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.contact-info{padding:40px}
+.contact-info ul{list-style:none;display:grid;gap:18px;margin-top:24px}
+.contact-info li{display:flex;gap:14px;align-items:flex-start}
+.contact-info li i{flex:0 0 42px;height:42px;border-radius:12px;background:var(--pine-soft);color:var(--pine);display:grid;place-items:center}
+.contact-info small{display:block;color:var(--muted);font-size:.85rem}
+.contact-info a{text-decoration:none;font-weight:700;color:var(--teal);transition:color .25s}
+.contact-info a:hover{color:var(--orange)}
+.map{min-height:380px}
+.map iframe{width:100%;height:100%;border:0;display:block;min-height:380px}
+
+/* footer */
+footer{background:var(--teal-deep);color:#c4d6d0;padding:64px 0 26px;margin-top:clamp(72px,9vw,120px)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:40px}
+.foot img{height:54px;width:auto;margin-bottom:16px}
+.foot p{color:#a9c0b8;font-size:.95rem}
+.foot h4{color:#fff;font-size:1.1rem;margin-bottom:14px}
+.foot ul{list-style:none;display:grid;gap:8px}
+.foot a{text-decoration:none;color:#c4d6d0;transition:color .25s,padding .25s}
+.foot ul a:hover{color:var(--sun);padding-left:4px}
+.social{display:flex;gap:10px;margin-top:18px}
+.social a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;transition:background .3s,transform .3s var(--ease)}
+.social a:hover{background:var(--orange);color:#fff;transform:translateY(-3px)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:44px;padding-top:22px;text-align:center;font-size:.9rem;color:#8faaa1}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,20,20,.92);z-index:100;display:none;align-items:center;justify-content:center;padding:4vw}
+.lb.show{display:flex;animation:fade .3s both}
+@keyframes fade{from{opacity:0}}
+.lb img{max-height:86vh;max-width:90vw;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.lb button{position:absolute;background:rgba(255,255,255,.12);border:0;color:#fff;width:52px;height:52px;border-radius:50%;font-size:1.2rem;cursor:pointer;transition:background .25s}
+.lb button:hover{background:var(--orange)}
+.lb .x{top:20px;right:20px}.lb .pv{left:20px}.lb .nx{right:20px}
+
+.totop{position:fixed;right:22px;bottom:22px;width:50px;height:50px;border-radius:50%;background:var(--orange);color:#fff;border:0;cursor:pointer;box-shadow:0 12px 24px -10px rgba(225,114,5,.8);opacity:0;transform:translateY(20px);pointer-events:none;transition:.35s var(--ease);z-index:40;font-size:1.1rem}
+.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--orange-hot);transform:translateY(-3px)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* responsive */
+@media (max-width:1100px){
+  .stay-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-row{grid-template-columns:repeat(2,1fr)}
+  .quick{grid-template-columns:1fr 1fr;row-gap:4px}
+  .q-field{border-right:0;border-bottom:1px solid var(--line)}
+  .quick .btn{grid-column:span 2;margin-top:6px}
+  .q-field:nth-last-child(2){border-bottom:1px solid var(--line)}
+}
+@media (max-width:960px){
+  .menu{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--cream);padding:10px 4% 20px;gap:2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:0 24px 30px -20px rgba(0,0,0,.45);transform:translateY(-10px);opacity:0;visibility:hidden;transition:.3s var(--ease);max-height:calc(100vh - 78px);overflow-y:auto}
+  .menu.open{transform:none;opacity:1;visibility:visible}
+  .menu li{display:block}
+  .menu a{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-size:1.05rem;border-radius:12px}
+  .menu a::after{content:"\f054";font-family:"Font Awesome 6 Free";font-weight:900;font-size:.75rem;opacity:.45}
+  .menu .m-cta{display:block;margin-top:10px}
+  .menu .m-cta a{justify-content:center;background:var(--orange);color:#fff;border-radius:999px}
+  .menu .m-cta a::after{display:none}
+  .menu .m-cta a:hover{background:var(--orange-hot);color:#fff}
+  .burger{display:grid;place-items:center}
+  .nav-cta.desk{display:none}
+  .lakes-grid,.fun-grid,.story-grid,.book-grid,.faq-grid,.contact-card{grid-template-columns:1fr}
+  .lake-visual .small{right:0}
+  .faq-side{position:static}
+  .catch-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+  .near-grid{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .polaroids{height:480px;max-width:560px}
+}
+@media (max-width:640px){
+  body{font-size:16.5px}
+  .topbar{font-size:.86rem}
+  .topbar .wrap{flex-wrap:nowrap;padding:7px 0}
+  .topbar .tb-left{gap:18px;flex-wrap:nowrap;width:100%;justify-content:space-between}
+  .tb-note,.tb-mail{display:none}
+  .tb-mail-s{display:inline}
+  .nav .wrap{height:70px}
+  .menu{max-height:calc(100vh - 70px)}
+  .hero{min-height:auto}
+  .hero-far{background-position:62% 70%}
+  .hero-shade{background:linear-gradient(180deg,rgba(14,40,40,.72) 0%,rgba(14,40,40,.5) 45%,rgba(14,40,40,.55) 75%,rgba(20,30,25,.9) 100%)}
+  .hero-sunglow{display:none}
+  .geese{top:8px;height:90px}
+  .goose-flock svg{width:110px}
+  .goose-flock.f2{display:none}
+  .hero-content{padding:40px 0 84px}
+  .hero-badge{font-size:.8rem;padding:7px 14px;margin-bottom:16px}
+  .hero h1{font-size:2.35rem}
+  .hero h1 span{display:block}
+  .hero p.sub{font-size:1.02rem;margin:14px 0 22px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .btn{width:100%}
+  .lake-visual{padding-bottom:0}
+  .lake-visual .big{aspect-ratio:4/3}
+  .lake-visual .small{position:relative;right:auto;bottom:auto;width:62%;margin:-70px 0 0 auto;border-width:5px}
+  .lake-visual .depth{left:12px;top:12px;padding:10px 14px;font-size:.82rem;border-radius:12px}
+  .lake-visual .depth b{font-size:1.35rem}
+  .topbar .tb-right{display:none}
+  .stay-grid,.stat-row,.near-grid,.amen,.lake-facts{grid-template-columns:1fr}
+  .quick{grid-template-columns:1fr}
+  .quick .btn{grid-column:auto}
+  .row,.row.three{grid-template-columns:1fr}
+  .types{grid-template-columns:repeat(2,1fr)}
+  .catch-grid{grid-auto-rows:160px}
+  .catch-grid figure.wide{grid-column:span 2}
+  .fun-mosaic{grid-template-rows:200px 160px 180px}
+  .foot{grid-template-columns:1fr}
+  .form-card,.contact-info{padding:26px 20px}
+  .polaroids{height:400px}
+  .dock-posts i:nth-child(n+4){display:none}
+  .logo img{height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv,.reveal-hero>*{opacity:1;transform:none}
+  .goose-flock{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-left">
+      <a href="tel:3093384595"><i class="fa-solid fa-phone"></i> 309-338-4595 <span class="tb-note" style="opacity:.7">· Bookings</span></a>
+      <a href="mailto:brandiggr@gmail.com"><i class="fa-solid fa-envelope"></i> <span class="tb-mail">brandiggr@gmail.com</span><span class="tb-mail-s">Email us</span></a>
+    </div>
+    <div class="tb-right">
+      <a href="https://www.google.com/maps/search/?api=1&query=25369+Goose+Ranch+Rd+Canton+IL" target="_blank" rel="noopener"><i class="fa-solid fa-location-dot"></i> 25369 Goose Ranch Rd, Canton, IL</a>
+    </div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Giant Goose Ranch home"><img src="https://dpr6k118ex3vv.cloudfront.net/1ddd3378-f48f-4677-8200-2a7450e25579.png" alt="Giant Goose Ranch"></a>
+    <ul class="menu" id="menu">
+      <li><a href="#stay">Stay</a></li>
+      <li><a href="#lakes">Lakes &amp; Fishing</a></li>
+      <li><a href="#fun">Family Fun</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li class="m-cta"><a href="#book"><i class="fa-solid fa-calendar-check"></i>&nbsp; Book Your Stay</a></li>
+    </ul>
+    <a href="#book" class="btn btn-orange nav-cta desk"><i class="fa-solid fa-calendar-check"></i> Book Your Stay</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO: far (photo) / mid (geese) / close (dock) -->
+<section class="hero" aria-label="Welcome">
+  <div class="hero-far" role="img" aria-label="Golden sunset over a lake at Giant Goose Ranch"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-sunglow"></div>
+  <div class="geese" aria-hidden="true">
+    <div class="goose-flock"><svg viewBox="0 0 170 60"><path d="M10 30 q8-8 16 0 q8-8 16 0 l-16 4z"/><path d="M40 18 q7-7 14 0 q7-7 14 0 l-14 3z"/><path d="M40 42 q7-7 14 0 q7-7 14 0 l-14 3z"/><path d="M72 8 q6-6 12 0 q6-6 12 0 l-12 3z"/><path d="M72 52 q6-6 12 0 q6-6 12 0 l-12 3z"/></svg></div>
+    <div class="goose-flock f2"><svg viewBox="0 0 170 60"><path d="M10 30 q8-8 16 0 q8-8 16 0 l-16 4z"/><path d="M40 18 q7-7 14 0 q7-7 14 0 l-14 3z"/><path d="M40 42 q7-7 14 0 q7-7 14 0 l-14 3z"/></svg></div>
+  </div>
+
+  <div class="wrap hero-content reveal-hero">
+    <div class="hero-badge"><i class="fa-solid fa-feather-pointed"></i> Canton, Illinois · Family camping since 1954</div>
+    <h1>840 acres of land.<br><span>300+ acres of water.</span></h1>
+    <p class="sub">Lakefront cabins, RV sites and deep, quiet fishing lakes. A place for your whole family to slow down, cast a line and make memories.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn btn-orange">Plan Your Stay <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#stay" class="btn btn-ghost"><i class="fa-solid fa-campground"></i> See Places to Stay</a>
+    </div>
+  </div>
+
+  <div class="dock">
+    <div class="dock-posts" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="dock-boards">
+      <div class="dock-edge"></div>
+      <div class="wrap">
+        <form class="quick" id="quick" aria-label="Quick availability check">
+          <div class="q-field">
+            <label for="qType"><i class="fa-solid fa-house-flag"></i> Stay type</label>
+            <select id="qType">
+              <option>Lakefront Cabin</option>
+              <option>RV Site</option>
+              <option>Seasonal Site or Cabin</option>
+              <option>Day Pass</option>
+              <option>Boat Rental</option>
+              <option>Golf Cart / UTV</option>
+            </select>
+          </div>
+          <div class="q-field">
+            <label for="qIn"><i class="fa-solid fa-calendar-day"></i> Arrive</label>
+            <input type="date" id="qIn">
+          </div>
+          <div class="q-field">
+            <label for="qOut"><i class="fa-solid fa-calendar-days"></i> Depart</label>
+            <input type="date" id="qOut">
+          </div>
+          <div class="q-field">
+            <label for="qGuests"><i class="fa-solid fa-user-group"></i> Guests</label>
+            <select id="qGuests">
+              <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8+</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-orange"><i class="fa-solid fa-magnifying-glass"></i> Check Dates</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="wrap stat-row">
+    <div class="stat rv"><div class="ic"><i class="fa-solid fa-tree"></i></div><div><b>840</b><span>acres of land</span></div></div>
+    <div class="stat rv d1"><div class="ic"><i class="fa-solid fa-water"></i></div><div><b>300+</b><span>acres of lakes</span></div></div>
+    <div class="stat rv d2"><div class="ic"><i class="fa-solid fa-arrows-down-to-line"></i></div><div><b>60–80 ft</b><span>deep lakes</span></div></div>
+    <div class="stat rv d3"><div class="ic"><i class="fa-solid fa-umbrella-beach"></i></div><div><b>500 ft</b><span>sandy swim beach</span></div></div>
+  </div>
+</div>
+
+<!-- STAY -->
+<section id="stay" style="padding-top:60px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">Places to stay</span>
+      <h2>Pick your spot by the water</h2>
+      <p class="lead">Daily and weekly rentals for cabins and RV sites, plus seasonal campsites and cabins you can call your own.</p>
+    </div>
+    <div class="stay-grid">
+      <article class="stay-card rv">
+        <div class="ph"><img src="https://www.giantgooseranch.com/images/Client/44591a6b-71ed-4f53-b3b0-442cb60b5c7a.jpg" alt="Cabin overlooking the lake and docks" loading="lazy"><span class="tag"><i class="fa-solid fa-house-chimney"></i> Most loved</span></div>
+        <div class="body">
+          <h3>Lakefront Cabins</h3>
+          <p>Furnished cabins overlooking Meadows Lake or Ski Lake.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Heating &amp; air conditioning</li>
+            <li><i class="fa-solid fa-check"></i> Full kitchen with basic utensils</li>
+            <li><i class="fa-solid fa-check"></i> Linens &amp; towels provided</li>
+            <li><i class="fa-solid fa-check"></i> DirecTV</li>
+          </ul>
+          <a href="#book" class="link" data-type="Lakefront Cabin">Request a cabin <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <article class="stay-card rv d1">
+        <div class="ph"><img src="https://www.giantgooseranch.com/images/4fc0917a-b2e0-47d0-a9b5-bf3f7fd2323f.jpg" alt="Aerial view of RV sites along the lakes" loading="lazy"><span class="tag"><i class="fa-solid fa-caravan"></i> Daily &amp; weekly</span></div>
+        <div class="body">
+          <h3>RV Sites</h3>
+          <p>Park your rig among the lakes, with fishing privileges included for every RV renter.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Daily or weekly stays</li>
+            <li><i class="fa-solid fa-check"></i> Fish the lakes, no membership needed</li>
+            <li><i class="fa-solid fa-check"></i> Walk to beach &amp; The HUB</li>
+          </ul>
+          <a href="#book" class="link" data-type="RV Site">Request an RV site <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <article class="stay-card rv d2">
+        <div class="ph"><img src="https://www.giantgooseranch.com/images/Client/d9eae832-5b27-4319-874f-2da3f5081c5b.jpg" alt="Aerial view of lakes and seasonal sites" loading="lazy"><span class="tag"><i class="fa-solid fa-key"></i> Make it yours</span></div>
+        <div class="body">
+          <h3>Seasonal Sites &amp; Cabins</h3>
+          <p>Come back all season long. Seasonal campsites and cabins are available to own.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Your own spot every weekend</li>
+            <li><i class="fa-solid fa-check"></i> Members' fishing rights</li>
+            <li><i class="fa-solid fa-check"></i> Bring your boat or golf cart</li>
+          </ul>
+          <a href="#book" class="link" data-type="Seasonal Site or Cabin">Ask about seasonal <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+      <article class="stay-card rv d3">
+        <div class="ph"><img src="https://www.giantgooseranch.com/images/Client/5c36fcaa-0155-4dd7-bdf6-f835293e7b2c.jpg" alt="Covered pavilion looking out over the lake" loading="lazy"><span class="tag"><i class="fa-solid fa-sun"></i> Just for the day</span></div>
+        <div class="body">
+          <h3>Day Passes</h3>
+          <p>Spend a day at the ranch: the beach, the courts, the animal farm and a treat from The HUB.</p>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> 500 ft beach access</li>
+            <li><i class="fa-solid fa-check"></i> Courts &amp; animal farm</li>
+            <li><i class="fa-solid fa-check"></i> Great for visiting family</li>
+          </ul>
+          <a href="#book" class="link" data-type="Day Pass">Request a day pass <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+    </div>
+
+    <div class="rentals rv">
+      <div class="r-items">
+        <span><i class="fa-solid fa-ship"></i> Pontoon boat rentals</span>
+        <span><i class="fa-solid fa-cart-shopping"></i> Golf cart &amp; UTV rentals</span>
+      </div>
+      <a href="tel:3092567825"><i class="fa-solid fa-phone"></i> Rentals: 309.256.7825</a>
+    </div>
+  </div>
+</section>
+
+<!-- LAKES -->
+<section id="lakes" class="lakes">
+  <div class="wrap lakes-grid">
+    <div class="lake-visual rv">
+      <div class="big"><img src="https://www.giantgooseranch.com/images/Client/a699487b-f854-4c45-b9dd-ee3baa2a3b42.jpg" alt="Aerial view of the winding green lakes at Giant Goose Ranch" loading="lazy"></div>
+      <div class="small"><img src="https://www.giantgooseranch.com/images/Client/722b87e4-11a7-4634-a440-a0b4284088f3.jpg" alt="Two anglers fishing from a canoe" loading="lazy"></div>
+      <div class="depth"><b>60–80 ft</b>some of the deepest<br>lakes in Illinois</div>
+    </div>
+    <div class="rv d1">
+      <span class="eyebrow">Lakes &amp; fishing</span>
+      <h2>Quiet water, big fish</h2>
+      <p class="lead">Our lakes were once coal strip mines. Today they are deep, clear and full of life, and every one of them is a no-wake zone. Perfect for canoes, kayaks, pontoons and paddle boats.</p>
+      <div class="lake-facts">
+        <div class="lf"><i class="fa-solid fa-fish"></i><h4>Fishing included</h4><p>Cabin and RV renters fish free. No daily passes are sold, so the lakes stay quiet.</p></div>
+        <div class="lf"><i class="fa-solid fa-anchor"></i><h4>Easy launching</h4><p>Six main lakes have concrete boat ramps, and many more have grass ramps.</p></div>
+        <div class="lf"><i class="fa-solid fa-gauge-simple"></i><h4>Idle speed only</h4><p>All lakes are no wake, with no horsepower limits. 10 mph across the property.</p></div>
+        <div class="lf"><i class="fa-solid fa-sailboat"></i><h4>Bring your own</h4><p>Boats, golf carts and UTVs are welcome with a $20 registration sticker.</p></div>
+      </div>
+      <a href="#book" class="btn btn-orange">Book a Fishing Trip <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- CATCH WALL -->
+<section class="catch">
+  <div class="wrap">
+    <div class="catch-head rv">
+      <div>
+        <span class="eyebrow">Not just a tall tale</span>
+        <h2>Caught at Giant Goose Ranch</h2>
+        <p class="lead">Bass, crappie and big memories, in every season. Tap any photo to see it larger.</p>
+      </div>
+      <a href="#book" class="btn btn-teal"><i class="fa-solid fa-fish-fins"></i> Add yours to the wall</a>
+    </div>
+    <div class="catch-grid" id="gallery">
+      <figure class="tall rv" tabindex="0"><img src="https://www.giantgooseranch.com/images/Client/7c50b170-94ff-45de-ad87-69bb8c1e95c6.jpg" alt="Angler holding a largemouth bass at sunset" loading="lazy"><figcaption>Sunset bass</figcaption></figure>
+      <figure class="wide rv d1" tabindex="0"><img src="https://www.giantgooseranch.com/images/Client/b7ad42e9-f07e-422f-9484-85c3f60f5188.jpg" alt="Father and son with a big bass by the lake" loading="lazy"><figcaption>Father &amp; son catch</figcaption></figure>
+      <figure class="rv d2" tabindex="0"><img src="https://www.giantgooseranch.com/images/Client/75a986cb-0ebb-40b3-b9bc-321f62badbb8.jpg" alt="Young angler with a bass on a boat" loading="lazy"><figcaption>Young gun</figcaption></figure>
+      <figure class="rv" tabindex="0"><img src="https://www.giantgooseranch.com/images/Client/30218326-6a43-4450-8f04-ad0c25ecd417.jpg" alt="Ice fishing crappie catch" loading="lazy"><figcaption>Winter crappie</figcaption></figure>
+      <figure class="rv d1" tabindex="0"><img src="https://www.giantgooseranch.com/images/Client/f64939a4-4676-4509-a823-b384c51394b9.jpg" alt="Angler holding a large bass close up" loading="lazy"><figcaption>Lunker bass</figcaption></figure>
+      <figure class="tall rv d2" tabindex="0"><img src="https://www.giantgooseranch.com/images/Client/b2d3cbd6-47e2-49f0-b89e-665ee39ae893.jpg" alt="Young angler on a dock holding up a long fish" loading="lazy"><figcaption>Dockside giant</figcaption></figure>
+      <figure class="wide rv" tabindex="0"><img src="https://www.giantgooseranch.com/images/Client/dce09722-f388-4a40-bbb3-06a2003ef93d.jpg" alt="Four friends holding bass" loading="lazy"><figcaption>The crew's haul</figcaption></figure>
+      <figure class="wide rv d1" tabindex="0"><img src="https://www.giantgooseranch.com/images/Client/c98c7049-3683-4c08-bfa8-ed96d4fe7468.jpg" alt="Kayak angler casting on a lake" loading="lazy"><figcaption>Kayak fishing</figcaption></figure>
+      <figure class="rv d2" tabindex="0"><img src="https://www.giantgooseranch.com/images/Client/fb62281f-8a8a-441c-b268-f64f49974e9b.jpg" alt="Two anglers holding bass" loading="lazy"><figcaption>Double header</figcaption></figure>
+      <figure class="vintage wide rv d3" tabindex="0"><img src="https://www.giantgooseranch.com/images/Client/2a32e904-a2c9-4c65-9985-15c1b9be3e76.jpg" alt="Vintage photo of two women holding fish" loading="lazy"><figcaption>From the archives</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILY FUN -->
+<section id="fun">
+  <div class="wrap fun-grid">
+    <div class="rv">
+      <span class="eyebrow">Family friendly</span>
+      <h2>Something for every age</h2>
+      <p class="lead">Swim, play, meet the animals and end the day around the fire. Kids find a new favorite thing every visit.</p>
+      <div class="amen">
+        <div class="am"><i class="fa-solid fa-umbrella-beach"></i><div><b>500 ft beach</b><small>Sandy swim beach on the lake</small></div></div>
+        <div class="am"><i class="fa-solid fa-volleyball"></i><div><b>Sand volleyball</b><small>Right by the beach</small></div></div>
+        <div class="am"><i class="fa-solid fa-table-tennis-paddle-ball"></i><div><b>Pickleball courts</b><small>Bring a paddle or a friend</small></div></div>
+        <div class="am"><i class="fa-solid fa-basketball"></i><div><b>Basketball hoops</b><small>Pickup games all day</small></div></div>
+        <div class="am"><i class="fa-solid fa-horse-head"></i><div><b>Interactive animal farm</b><small>Goats and friends to meet</small></div></div>
+        <div class="am"><i class="fa-solid fa-fish"></i><div><b>Fish hatchery ponds</b><small>See where the fish begin</small></div></div>
+      </div>
+      <div class="hub">
+        <i class="fa-solid fa-mug-hot"></i>
+        <div><h4>The HUB</h4><p>Coffee, ice cream, snacks and camp store basics, right on site.</p></div>
+      </div>
+    </div>
+    <div class="fun-mosaic rv d1">
+      <figure><img src="https://www.giantgooseranch.com/images/f49a8656-35b7-48bd-9dde-dbf614106021.jpg" alt="Kids playing with goats at the animal farm" loading="lazy"><figcaption>The animal farm</figcaption></figure>
+      <figure><img src="https://www.giantgooseranch.com/images/Client/bbe1f2c4-f383-422d-8224-fa9b24b4f0b2.jpg" alt="Family enjoying cotton candy" loading="lazy"><figcaption>Sweet treats</figcaption></figure>
+      <figure><img src="https://www.giantgooseranch.com/images/Client/552cc231-4c0f-4ada-a264-23daeb4c43e0.jpg" alt="Friends relaxing on a paddle boat" loading="lazy"><figcaption>On the water</figcaption></figure>
+      <figure><img src="https://www.giantgooseranch.com/images/e5d9c0ce-569b-4c98-8950-e3b8e39dc199.jpg" alt="Fireworks over a crowd at night" loading="lazy"><figcaption>Fireworks nights</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="story">
+  <div class="wrap story-grid">
+    <div class="polaroids rv">
+      <div class="pol p1"><img src="https://www.giantgooseranch.com/images/Client/2182e83f-a3b0-4a18-9ac0-e1c6a21b5816.jpg" alt="Vintage photo of friends at a picnic table" loading="lazy"><span>The early days</span></div>
+      <div class="pol p2"><img src="https://www.giantgooseranch.com/images/Client/5c569188-25b0-43fe-bcc9-4f42338290b7.jpg" alt="Giant Goose Ranch entrance sign and flag" loading="lazy"><span>Welcome home</span></div>
+      <div class="pol p3"><img src="https://www.giantgooseranch.com/images/Client/65c2a6b2-859b-453b-8a79-0a3533917c5f.jpg" alt="Large group of families gathered at the ranch" loading="lazy"><span>Ranch family</span></div>
+    </div>
+    <div class="rv d1">
+      <span class="eyebrow">Our story</span>
+      <h2>From coal pits to family lakes</h2>
+      <p class="lead">The name comes from the ducks and geese that still call our lakes home.</p>
+      <ul class="timeline">
+        <li><span class="dot"><i class="fa-solid fa-helmet-safety"></i></span><b>1930s–40s</b><p>The land is strip mined for coal. The deep pits slowly fill with water.</p></li>
+        <li><span class="dot"><i class="fa-solid fa-campground"></i></span><b>1954</b><p>The land is reclaimed and opens as the Sugar Knolls campground.</p></li>
+        <li><span class="dot"><i class="fa-solid fa-feather"></i></span><b>1970s</b><p>Little Texas Corporation buys it and renames it Giant Goose Ranch.</p></li>
+        <li><span class="dot"><i class="fa-solid fa-hammer"></i></span><b>2013 to today</b><p>Herman Brothers Lake and Land Management and Noah Herman Sons Builders take over and keep renovating, to make the ranch the Midwest's premier fishing, camping and family property.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- NEARBY -->
+<section class="nearby">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Day trips nearby</span>
+      <h2>Explore the Peoria area</h2>
+      <p class="lead">Rainy day or road trip, there is plenty within a short drive of the ranch.</p>
+    </div>
+    <div class="near-grid">
+      <div class="near rv"><i class="fa-solid fa-paw"></i><div><h4>Wildlife Prairie Park</h4><p>Native Midwest animals, trails, disc golf and biking.</p></div></div>
+      <div class="near rv d1"><i class="fa-solid fa-truck-monster"></i><div><h4>Caterpillar Museum</h4><p>Ride a virtual Cat 797F mining truck and explore.</p></div></div>
+      <div class="near rv d2"><i class="fa-solid fa-binoculars"></i><div><h4>Forest Park Nature Center</h4><p>500+ acres of trails and a bird observatory.</p></div></div>
+      <div class="near rv"><i class="fa-solid fa-tower-observation"></i><div><h4>Tower Park</h4><p>Glass elevator 200 ft up a water tower for the view.</p></div></div>
+      <div class="near rv d1"><i class="fa-solid fa-children"></i><div><h4>Peoria Playhouse</h4><p>Hands-on exhibits for kids of all ages.</p></div></div>
+      <div class="near rv d2"><i class="fa-solid fa-seedling"></i><div><h4>Luthy Botanical Garden</h4><p>Five acres of themed gardens and a conservatory.</p></div></div>
+      <div class="near rv"><i class="fa-solid fa-person-swimming"></i><div><h4>Big Creek Park</h4><p>Giant slides, sandbox, disc golf and a pool.</p></div></div>
+      <div class="near rv d1"><i class="fa-solid fa-puzzle-piece"></i><div><h4>Discovery Depot</h4><p>Children's museum with an air maze and art studio.</p></div></div>
+      <div class="near rv d2"><i class="fa-solid fa-car-side"></i><div><h4>Wheels O' Time Museum</h4><p>Vintage cars, trains, planes and toys.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book" class="book">
+  <div class="wrap book-grid">
+    <div class="rv">
+      <span class="eyebrow" style="color:var(--sun)">Begin your adventure</span>
+      <h2>Plan your stay</h2>
+      <p class="lead">Tell us what you are looking for and we will get back to you with availability. Prefer to book instantly? Use our online booking.</p>
+      <div class="book-info">
+        <a class="bi" href="tel:3093384595"><i class="fa-solid fa-phone"></i><div><small>Bookings &amp; questions</small><b>309-338-4595</b></div></a>
+        <a class="bi" href="tel:3092567825"><i class="fa-solid fa-ship"></i><div><small>Boat &amp; golf cart rentals, maintenance</small><b>309.256.7825</b></div></a>
+        <a class="bi" href="mailto:brandiggr@gmail.com"><i class="fa-solid fa-envelope"></i><div><small>Email us</small><b>brandiggr@gmail.com</b></div></a>
+      </div>
+    </div>
+
+    <div class="form-card rv d1">
+      <h3>Booking request</h3>
+      <p>It takes about a minute. Fields marked * are required.</p>
+      <form id="bookForm" novalidate>
+        <fieldset style="border:0">
+          <legend class="fld" style="margin-bottom:8px"><label style="margin:0">What would you like? *</label></legend>
+          <div class="types">
+            <input type="radio" name="type" id="t1" value="Lakefront Cabin" checked><label for="t1"><i class="fa-solid fa-house-chimney"></i>Cabin</label>
+            <input type="radio" name="type" id="t2" value="RV Site"><label for="t2"><i class="fa-solid fa-caravan"></i>RV Site</label>
+            <input type="radio" name="type" id="t3" value="Seasonal Site or Cabin"><label for="t3"><i class="fa-solid fa-key"></i>Seasonal</label>
+            <input type="radio" name="type" id="t4" value="Day Pass"><label for="t4"><i class="fa-solid fa-sun"></i>Day Pass</label>
+            <input type="radio" name="type" id="t5" value="Boat Rental"><label for="t5"><i class="fa-solid fa-ship"></i>Boat</label>
+            <input type="radio" name="type" id="t6" value="Golf Cart / UTV"><label for="t6"><i class="fa-solid fa-cart-shopping"></i>Golf Cart / UTV</label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <div class="fld"><label for="fIn">Arrival *</label><input type="date" id="fIn" required></div>
+          <div class="fld"><label for="fOut">Departure *</label><input type="date" id="fOut" required></div>
+        </div>
+        <p class="err" id="dateErr"><i class="fa-solid fa-circle-exclamation"></i> Please pick an arrival date, and a departure after it.</p>
+        <div class="row three">
+          <div class="fld"><label for="fAdults">Adults</label><div class="stepper"><button type="button" data-step="-1" aria-label="Fewer adults"><i class="fa-solid fa-minus"></i></button><input id="fAdults" type="number" value="2" min="1" max="20" readonly><button type="button" data-step="1" aria-label="More adults"><i class="fa-solid fa-plus"></i></button></div></div>
+          <div class="fld"><label for="fKids">Children</label><div class="stepper"><button type="button" data-step="-1" aria-label="Fewer children"><i class="fa-solid fa-minus"></i></button><input id="fKids" type="number" value="0" min="0" max="20" readonly><button type="button" data-step="1" aria-label="More children"><i class="fa-solid fa-plus"></i></button></div></div>
+          <div class="fld"><label for="fPets">Pets</label><div class="stepper"><button type="button" data-step="-1" aria-label="Fewer pets"><i class="fa-solid fa-minus"></i></button><input id="fPets" type="number" value="0" min="0" max="6" readonly><button type="button" data-step="1" aria-label="More pets"><i class="fa-solid fa-plus"></i></button></div></div>
+        </div>
+        <div class="row">
+          <div class="fld"><label for="fName">Full name *</label><input id="fName" autocomplete="name" required></div>
+          <div class="fld"><label for="fPhone">Phone *</label><input id="fPhone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="fld" style="margin-bottom:14px"><label for="fEmail">Email *</label><input id="fEmail" type="email" autocomplete="email" required></div>
+        <div class="fld" style="margin-bottom:14px"><label for="fNotes">Anything else? <span style="font-weight:500;color:var(--muted)">(RV length, lake preference, questions)</span></label><textarea id="fNotes"></textarea></div>
+        <p class="err" id="formErr"><i class="fa-solid fa-circle-exclamation"></i> Please fill in your name, phone and a valid email.</p>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-orange"><i class="fa-solid fa-paper-plane"></i> Send Request</button>
+          <a class="btn btn-teal" href="https://resnexus.com/resnexus/reservations/book/71CD2AC2-E35B-462D-9AA8-B868EA2A2177" target="_blank" rel="noopener"><i class="fa-solid fa-bolt"></i> Book Online Now</a>
+        </div>
+        <div class="toast" id="toast" role="status"><i class="fa-solid fa-circle-check"></i> <span>Your email app is opening with your request. Just press send!</span></div>
+        <p class="form-note"><i class="fa-solid fa-circle-info"></i> Cancelling within 30 days of your trip forfeits the deposit. Cancel earlier and your deposit moves to a future stay in the same calendar year.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-side rv">
+      <span class="eyebrow">Good to know</span>
+      <h2>Questions, answered</h2>
+      <p class="lead">The things guests ask us most. Still wondering about something? Just give us a call.</p>
+      <div class="note">
+        <h4><i class="fa-solid fa-user-plus" style="color:var(--orange)"></i> Visitor fee</h4>
+        <p>Adult visitors (18+) of a member or camping guest are $5 each and must be registered on Kamptopia.com before visiting.</p>
+      </div>
+    </div>
+    <div class="faq-list rv d1">
+      <div class="qa open"><button aria-expanded="true">What's inside the cabins?<span class="pm"><i class="fa-solid fa-plus"></i></span></button><div class="ans"><div><p>Cabins have heating and air conditioning, DirecTV and a fully equipped kitchen with basic utensils. Linens and towels are provided (bring your own beach towels). Extra toilet paper is available at the Camp Store.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Do I need a fishing pass?<span class="pm"><i class="fa-solid fa-plus"></i></span></button><div class="ans"><div><p>Cabin and RV renters get fishing privileges with their stay. We don't sell daily fishing passes, because the ranch is a private club that reserves fishing rights for members and renters.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Can I bring my own boat or golf cart?<span class="pm"><i class="fa-solid fa-plus"></i></span></button><div class="ans"><div><p>Yes. Boats, golf carts and UTVs are welcome with a $20 registration sticker from Check In. ATVs are not allowed, and no one under 16 may drive motorized vehicles.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Are there boat ramps and speed limits?<span class="pm"><i class="fa-solid fa-plus"></i></span></button><div class="ans"><div><p>Six main lakes have concrete boat ramps and many others have grass ramps. All lakes are idle speed / no wake, with no horsepower restrictions. The property speed limit is 10 mph.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Can I tent camp?<span class="pm"><i class="fa-solid fa-plus"></i></span></button><div class="ans"><div><p>We no longer offer tent camping. Choose a lakefront cabin or an RV site instead.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">What is the cancellation policy?<span class="pm"><i class="fa-solid fa-plus"></i></span></button><div class="ans"><div><p>If you cancel within 30 days of your trip, the deposit is forfeited. Cancel earlier and you can move your deposit to a future reservation in the same calendar year.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="contact-card rv">
+      <div class="contact-info">
+        <span class="eyebrow">Find us</span>
+        <h2>Come on out</h2>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i><div><small>Address</small><a href="https://www.google.com/maps/search/?api=1&query=25369+Goose+Ranch+Rd+Canton+IL" target="_blank" rel="noopener">25369 Goose Ranch Rd, Canton, Illinois</a></div></li>
+          <li><i class="fa-solid fa-phone"></i><div><small>Bookings &amp; questions</small><a href="tel:3093384595">309-338-4595</a></div></li>
+          <li><i class="fa-solid fa-ship"></i><div><small>Pontoon, golf cart, building &amp; maintenance</small><a href="tel:3092567825">309.256.7825</a></div></li>
+          <li><i class="fa-solid fa-envelope"></i><div><small>Email</small><a href="mailto:brandiggr@gmail.com">brandiggr@gmail.com</a></div></li>
+        </ul>
+      </div>
+      <div class="map"><iframe title="Map to Giant Goose Ranch" loading="lazy" src="https://www.google.com/maps?q=25369+Goose+Ranch+Rd,+Canton,+IL&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="https://dpr6k118ex3vv.cloudfront.net/1ddd3378-f48f-4677-8200-2a7450e25579.png" alt="Giant Goose Ranch">
+        <p>Lakefront cabins, RV sites and family recreation on 840 acres of land and 300+ acres of water in Canton, Illinois.</p>
+        <div class="social"><a href="https://www.facebook.com/giantgooseranch" target="_blank" rel="noopener" aria-label="Giant Goose Ranch on Facebook"><i class="fa-brands fa-facebook-f"></i></a></div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul><li><a href="#stay">Places to stay</a></li><li><a href="#lakes">Lakes &amp; fishing</a></li><li><a href="#fun">Family fun</a></li><li><a href="#story">Our story</a></li></ul>
+      </div>
+      <div>
+        <h4>Plan</h4>
+        <ul><li><a href="#book">Booking request</a></li><li><a href="https://resnexus.com/resnexus/reservations/book/71CD2AC2-E35B-462D-9AA8-B868EA2A2177" target="_blank" rel="noopener">Book online</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Directions</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:3093384595"><i class="fa-solid fa-phone"></i> 309-338-4595</a></li>
+          <li><a href="tel:3092567825"><i class="fa-solid fa-ship"></i> 309.256.7825</a></li>
+          <li><a href="mailto:brandiggr@gmail.com"><i class="fa-solid fa-envelope"></i> brandiggr@gmail.com</a></li>
+          <li><a href="#contact"><i class="fa-solid fa-location-dot"></i> 25369 Goose Ranch Rd, Canton, IL</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="yr"></span> Giant Goose Ranch. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <button class="pv" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
+  <img alt="">
+  <button class="nx" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+<button class="totop" id="totop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  $('#yr').textContent=new Date().getFullYear();
+
+  // nav
+  const nav=$('#nav'), menu=$('#menu'), burger=$('#burger'), totop=$('#totop');
+  const onScroll=()=>{const y=scrollY;nav.classList.toggle('scrolled',y>10);totop.classList.toggle('show',y>700)};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const setMenu=open=>{menu.classList.toggle('open',open);burger.setAttribute('aria-expanded',open);burger.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>'};
+  burger.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+  $$('.menu a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  totop.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+  // active link
+  const secs=$$('main section[id]');
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.menu a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+  secs.forEach(s=>spy.observe(s));
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  $$('.rv').forEach(el=>io.observe(el));
+
+  // dates
+  const iso=d=>d.toISOString().slice(0,10);
+  const today=new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+  const t=iso(today);
+  ['#qIn','#qOut','#fIn','#fOut'].forEach(s=>$(s).min=t);
+  const link=(a,b)=>$(a).addEventListener('change',()=>{const v=$(a).value;if(!v)return;const n=new Date(v);n.setDate(n.getDate()+1);$(b).min=iso(n);if(!$(b).value||$(b).value<=v)$(b).value=iso(n)});
+  link('#qIn','#qOut');link('#fIn','#fOut');
+
+  const pickType=v=>{const r=$$('input[name=type]').find(x=>x.value===v);if(r)r.checked=true};
+
+  // quick bar -> form
+  $('#quick').addEventListener('submit',e=>{
+    e.preventDefault();
+    pickType($('#qType').value);
+    if($('#qIn').value)$('#fIn').value=$('#qIn').value;
+    if($('#qOut').value)$('#fOut').value=$('#qOut').value;
+    const g=$('#qGuests').value;$('#fAdults').value=g==='8+'?8:g;
+    $('#book').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>$('#fIn').value?$('#fName').focus({preventScroll:true}):$('#fIn').focus({preventScroll:true}),700);
+  });
+  $$('.stay-card .link').forEach(a=>a.addEventListener('click',()=>pickType(a.dataset.type)));
+
+  // steppers
+  $$('.stepper').forEach(s=>{const inp=s.querySelector('input');s.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const v=Math.min(+inp.max,Math.max(+inp.min,(+inp.value||0)+ +b.dataset.step));inp.value=v}))});
+
+  // form
+  $('#bookForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const fin=$('#fIn').value,fout=$('#fOut').value;
+    const isDay=['Day Pass','Boat Rental','Golf Cart / UTV'].includes($('input[name=type]:checked').value);
+    const dateOk=fin&&(isDay?(!fout||fout>=fin):(fout&&fout>fin));
+    $('#dateErr').classList.toggle('show',!dateOk);
+    const email=$('#fEmail').value.trim();
+    const okInfo=$('#fName').value.trim()&&$('#fPhone').value.trim()&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    $('#formErr').classList.toggle('show',!okInfo);
+    if(!dateOk){$('#fIn').focus();return}
+    if(!okInfo){(!$('#fName').value.trim()?$('#fName'):!$('#fPhone').value.trim()?$('#fPhone'):$('#fEmail')).focus();return}
+    const type=$('input[name=type]:checked').value;
+    const body=`Booking request: ${type}
+Arrival: ${fin}
+Departure: ${fout||'-'}
+Adults: ${$('#fAdults').value}  Children: ${$('#fKids').value}  Pets: ${$('#fPets').value}
+
+Name: ${$('#fName').value}
+Phone: ${$('#fPhone').value}
+Email: ${email}
+
+Notes: ${$('#fNotes').value||'-'}`;
+    location.href='mailto:brandiggr@gmail.com?subject='+encodeURIComponent('Booking request: '+type+' ('+fin+')')+'&body='+encodeURIComponent(body);
+    $('#toast').classList.add('show');
+  });
+
+  // faq
+  $$('.qa button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,open=!q.classList.contains('open');q.classList.toggle('open',open);b.setAttribute('aria-expanded',open)}));
+
+  // lightbox
+  const figs=$$('#gallery figure'), lb=$('#lb'), lbImg=lb.querySelector('img');let idx=0,last=null;
+  const show=i=>{idx=(i+figs.length)%figs.length;const im=figs[idx].querySelector('img');lbImg.src=im.src;lbImg.alt=im.alt};
+  const open=i=>{last=document.activeElement;show(i);lb.classList.add('show');document.body.style.overflow='hidden';lb.querySelector('.x').focus()};
+  const close=()=>{lb.classList.remove('show');document.body.style.overflow='';last&&last.focus()};
+  figs.forEach((f,i)=>{f.addEventListener('click',()=>open(i));f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}})});
+  lb.querySelector('.x').addEventListener('click',close);
+  lb.querySelector('.pv').addEventListener('click',()=>show(idx-1));
+  lb.querySelector('.nx').addEventListener('click',()=>show(idx+1));
+  lb.addEventListener('click',e=>{if(e.target===lb)close()});
+  addEventListener('keydown',e=>{if(!lb.classList.contains('show'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+})();
+</script>
+</body>
+</html>
